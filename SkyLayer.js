@@ -218,8 +218,8 @@ export class SkyLayer {
                     // intensity, vignette, scan
                     mixColor *= (0.5 + vignette * 1.5) * scanMask;
 
-                    // final clamp
-                    mixColor = clamp(mixColor, 0.0, 4.0);
+                    // final clamp - keep things bright but avoid blowing out to white
+                    mixColor = clamp(mixColor, 0.0, 1.5);
 
                     gl_FragColor = vec4(mixColor, 1.0);
                 }

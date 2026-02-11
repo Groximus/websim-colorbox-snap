@@ -238,9 +238,10 @@ class App {
 
         // Post-processing parameters driven by glitch intensity
         if (this.bloomPass) {
-            this.bloomPass.strength = 1.2 + (this.glitchIntensity - 1.0) * 1.8;
-            this.bloomPass.radius = 0.85 + (this.glitchIntensity - 1.0) * 0.6;
-            this.bloomPass.threshold = 0.2;
+            // Keep bloom strong but prevent total white-out during heavy glitch
+            this.bloomPass.strength = 1.0 + (this.glitchIntensity - 1.0) * 0.6;
+            this.bloomPass.radius = 0.75 + (this.glitchIntensity - 1.0) * 0.3;
+            this.bloomPass.threshold = 0.22;
         }
 
         if (
