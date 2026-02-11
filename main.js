@@ -61,8 +61,8 @@ class App {
 
         this.controls = new Controls(this.camera, this.renderer.domElement);
 
-        // Start even farther away from the center and look toward it
-        this.camera.position.set(0, 0, 200);
+        // Start extremely far away from the center and look toward it
+        this.camera.position.set(0, 0, 600);
         this.camera.lookAt(0, 0, 0);
 
         window.addEventListener('resize', () => this.onResize());
