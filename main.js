@@ -172,8 +172,10 @@ class App {
         });
 
         const fps = Math.round(1 / Math.max(this.clock.getDelta(), 0.0001));
-        document.getElementById('hud').textContent =
-            `Mode: ${this.isHuge ? 'HUGE' : 'Rainbow'} | FPS: ${fps}`;
+        const hudEl = document.getElementById('hud');
+        if (hudEl) {
+            hudEl.textContent = `Mode: ${this.isHuge ? 'HUGE' : 'Rainbow'} | FPS: ${fps}`;
+        }
     }
 
     onResize() {
@@ -259,8 +261,10 @@ class App {
 
         // UI Update
         const fps = Math.round(1 / Math.max(delta, 0.0001));
-        document.getElementById('hud').textContent =
-            `Mode: ${this.isHuge ? 'HUGE' : 'Rainbow'} | FPS: ${fps}`;
+        const hudEl = document.getElementById('hud');
+        if (hudEl) {
+            hudEl.textContent = `Mode: ${this.isHuge ? 'HUGE' : 'Rainbow'} | FPS: ${fps}`;
+        }
     }
 }
 
