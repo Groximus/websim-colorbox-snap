@@ -61,8 +61,9 @@ class App {
 
         this.controls = new Controls(this.camera, this.renderer.domElement);
 
-        // Slight initial offset to feel inside the tunnel
-        this.camera.position.z = 2.0;
+        // Start far away from the center and look toward it
+        this.camera.position.set(0, 0, 80);
+        this.camera.lookAt(0, 0, 0);
 
         window.addEventListener('resize', () => this.onResize());
 
