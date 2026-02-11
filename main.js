@@ -192,7 +192,9 @@ class App {
         const delta = this.clock.getDelta();
         const elapsed = this.clock.getElapsedTime();
 
-        this.controls.update(delta);
+        if (this.controls) {
+            this.controls.update(delta);
+        }
 
         // Smoothly decay glitch intensity back to 1
         if (this.glitchIntensity > 1.0) {
