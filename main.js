@@ -243,7 +243,12 @@ class App {
             this.bloomPass.threshold = 0.2;
         }
 
-        if (this.filmPass) {
+        if (
+            this.filmPass &&
+            this.filmPass.uniforms &&
+            this.filmPass.uniforms['nIntensity'] &&
+            this.filmPass.uniforms['sIntensity']
+        ) {
             this.filmPass.uniforms['nIntensity'].value =
                 0.4 + (this.glitchIntensity - 1.0) * 0.6;
             this.filmPass.uniforms['sIntensity'].value =
